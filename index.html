@@ -1,0 +1,118 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+    <title>1v5.dev · two games</title>
+    <meta name="description" content="Two games. Orbwalk Rogue, a kiting roguelike to play in your browser, and Token, a third-person souls-like in a rainy town, with a free demo for Windows, Mac and Linux." />
+    <link rel="canonical" href="https://1v5.dev/" />
+    <link rel="icon" type="image/svg+xml" href="/launcher-icon.svg" />
+    <meta name="theme-color" content="#030b14" />
+    <meta name="color-scheme" content="dark" />
+    <meta property="og:type" content="website" />
+    <meta property="og:site_name" content="1v5.dev" />
+    <meta property="og:title" content="1v5.dev · two games" />
+    <meta property="og:description" content="Orbwalk Rogue, a kiting roguelike in your browser. Token, a souls-like in a rainy town, with a free demo." />
+    <meta property="og:url" content="https://1v5.dev/" />
+    <meta property="og:image" content="https://1v5.dev/og.jpg" />
+    <meta property="og:image:width" content="1200" />
+    <meta property="og:image:height" content="630" />
+    <meta property="og:image:alt" content="Two pedestals on a wet floor at night: a glowing green orb on one, on the other a sword with a straw hat on its hilt and a red scarf." />
+    <meta name="twitter:card" content="summary_large_image" />
+    <script>
+      // Old deep links into Orbwalk Rogue (it used to live at the apex) keep working: ?tuning=… and ?dev forward.
+      (function () {
+        var q = new URLSearchParams(location.search);
+        if (q.has('tuning') || q.has('dev')) location.replace('/orbwalk/' + location.search + location.hash);
+        document.documentElement.classList.add('js');
+      })();
+    </script>
+    <script type="application/ld+json">
+      {
+        "@context": "https://schema.org",
+        "@type": "ItemList",
+        "name": "1v5.dev games",
+        "itemListElement": [
+          { "@type": "ListItem", "position": 1, "item": { "@type": "VideoGame", "name": "Orbwalk Rogue", "url": "https://1v5.dev/orbwalk/", "genre": "Roguelike", "gamePlatform": "Web browser" } }
+        ]
+      }
+    </script>
+    <script type="module" crossorigin src="/assets/launcher-zRYIMzQN.js"></script>
+    <link rel="modulepreload" crossorigin href="/assets/modulepreload-polyfill-wMinxHhO.js">
+    <link rel="stylesheet" crossorigin href="/assets/launcher-CuERLGY_.css">
+  </head>
+  <body>
+    <canvas id="stage" aria-hidden="true"></canvas>
+    <div class="backdrop" aria-hidden="true">
+      <div class="backdrop-glow"></div>
+      <div class="backdrop-floor"></div>
+    </div>
+    <div class="scan" aria-hidden="true"></div>
+    <pre class="boot" id="boot" aria-hidden="true"></pre>
+    <div class="flash" aria-hidden="true"></div>
+
+    <header class="bar">
+      <h1 class="mark">
+        <a href="/" aria-label="1v5.dev">
+          <span class="mark-orb" aria-hidden="true"></span>
+          <span class="mark-text">1v5<span class="mark-tld">.dev</span></span>
+        </a>
+      </h1>
+      <p class="tagline">a very short shelf</p>
+      <div class="bar-right">
+        <div class="memcard" id="memcard" role="img" aria-label="Memory card: checking for saves">
+          <span class="memcard-label">MEMORY CARD <b>1</b></span>
+          <span class="memcard-blocks" id="memcard-blocks"></span>
+        </div>
+        <button class="gel-icon" id="mute" type="button" aria-pressed="false" title="Sound (M)" hidden>
+          <svg viewBox="0 0 24 24" aria-hidden="true"><path class="spk" d="M4 9h4l5-4v14l-5-4H4z" /><path class="on" d="M16 8.5a5 5 0 0 1 0 7M18.5 6a8.5 8.5 0 0 1 0 12" /><path class="off" d="M16.5 9.5l5 5m0-5l-5 5" /></svg>
+          <span class="sr-only" id="mute-label">Sound</span>
+        </button>
+      </div>
+    </header>
+
+    <main class="deck">
+      <section class="panel" id="panel" aria-label="Selected game">
+        <p class="panel-slot"><span id="panel-slot">BLOCK 01</span><span class="panel-state" id="panel-state">LIVE</span></p>
+        <h2 class="panel-title" id="panel-title">Orbwalk Rogue</h2>
+        <p class="panel-kind" id="panel-kind">ADC kiting roguelike</p>
+        <p class="panel-pitch" id="panel-pitch">Right-click to move, attack between steps. Move before the release and the shot cancels; that is the whole skill. Waves, a draft, permadeath.</p>
+        <dl class="panel-meta">
+          <div><dt>Input</dt><dd id="panel-controls">Mouse + keyboard · desktop</dd></div>
+          <div><dt>Built with</dt><dd id="panel-tech">React · Canvas · 120 Hz sim</dd></div>
+        </dl>
+        <p class="panel-save" id="panel-save" hidden><span class="save-dot" aria-hidden="true"></span>Save data on this card</p>
+        <a class="gel-button" id="panel-play" href="/orbwalk/"><span class="gel-label">Play</span><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M8 5l11 7-11 7z" /></svg></a>
+      </section>
+
+      <nav class="shelf" aria-label="Games">
+        <ul id="shelf">
+          <li class="tile live" data-game="orbwalk" style="--accent: #7ff5d0">
+            <a class="tile-hit" href="/orbwalk/" aria-describedby="pitch-orbwalk">
+              <span class="tile-icon" aria-hidden="true"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="7" /><path d="M12 2v5M12 17v5M2 12h5M17 12h5" /><circle class="fill" cx="12" cy="12" r="1.6" /></svg></span>
+              <span class="tile-text"><span class="tile-title">Orbwalk Rogue</span><span class="tile-kind">ADC kiting roguelike</span></span>
+            </a>
+            <p class="tile-pitch" id="pitch-orbwalk">Right-click to move, attack between steps. Move before the release and the shot cancels; that is the whole skill. Waves, a draft, permadeath.</p>
+          </li>
+          <li class="tile" data-game="token" style="--accent: #ff6257">
+            <span class="tile-hit" aria-describedby="pitch-token">
+              <span class="tile-icon" aria-hidden="true"><svg viewBox="0 0 24 24"><path class="fill" d="M2.5 11.5L12 4l9.5 6.5-9.5-1z" /><path d="M12 10v8" /><path d="M4 20.5q8-2.6 16 .2" /></svg></span>
+              <span class="tile-text"><span class="tile-title">Token</span><span class="tile-kind">Souls-like demo</span></span>
+            </span>
+            <p class="tile-pitch" id="pitch-token">People stopped bringing the gods oranges, so they got up. A sword, a straw hat and four forgotten gods in a rainy town. A free demo is on its way.</p>
+          </li>
+        </ul>
+      </nav>
+    </main>
+
+    <footer class="foot">
+      <p class="hints" id="hints" aria-hidden="true">
+        <span><kbd>◀</kbd><kbd>▶</kbd> browse</span>
+        <span><kbd id="hint-go">↵</kbd> play</span>
+        <span><kbd>M</kbd> sound</span>
+      </p>
+      <p class="credit"><span class="bios" id="bios">1V5 SYSTEM · BIOS 1.0</span></p>
+    </footer>
+
+  </body>
+</html>
