@@ -1,0 +1,380 @@
+<!doctype html>
+<html lang="en-GB">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Token · download the demo</title>
+<meta name="description" content="A third-person souls-like about forgotten gods in a rainy town. In development. Free demo of December 2026 for Windows, Mac, Linux and Steam Deck.">
+<link rel="canonical" href="https://1v5.dev/token/">
+<link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16'%3E%3Crect width='16' height='16' fill='%23000'/%3E%3Cpath d='M1 9 8 3l7 5-7-1z' fill='%23f2f2f2'/%3E%3Cpath d='M3 12.6q5-1.6 11 .2' stroke='%23cc120f' stroke-width='1.8' fill='none'/%3E%3C/svg%3E">
+<meta name="theme-color" content="#000000">
+<meta name="color-scheme" content="dark">
+<meta property="og:type" content="website">
+<meta property="og:title" content="Token · download the demo">
+<meta property="og:description" content="People stopped bringing the gods oranges, so they got up. Free demo for Windows, Mac, Linux and Steam Deck.">
+<meta property="og:url" content="https://1v5.dev/token/">
+<meta property="og:locale" content="en_GB">
+<meta property="og:image" content="https://1v5.dev/token/assets/og.jpg">
+<meta property="og:image:type" content="image/jpeg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="TOKEN in black brush letters on a white stroke that cuts a black and white picture in two.">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="preload" href="assets/title.webp" as="image" type="image/webp">
+<script>document.documentElement.classList.add('js')</script>
+<style>
+:root {
+  --black: #000; --white: #f2f2f2; --dim: #b8b8b8; --red: #cc120f; --ink: #0a0a0a; --ink-dim: #454545;
+  --edge: max(20px, calc((100vw - 1240px) / 2));
+  color-scheme: dark;
+}
+* { box-sizing: border-box; }
+html { background: var(--black); -webkit-text-size-adjust: 100%; text-size-adjust: 100%; }
+body {
+  margin: 0; background: var(--black); color: var(--white);
+  font: 400 1.125rem/1.55 "Helvetica Neue", Helvetica, Arial, sans-serif;
+}
+main { overflow-x: clip; }
+img, video { display: block; max-width: 100%; }
+h1, h2, h3, p, ol, ul, figure, table { margin: 0; padding: 0; }
+h2, .line { font-size: clamp(1.9rem, 4.4vw, 3.1rem); line-height: 1.08; letter-spacing: -0.025em; font-weight: 700; text-wrap: balance; }
+h3 { font-size: 1.25rem; line-height: 1.3; font-weight: 700; }
+a { color: inherit; text-underline-offset: 0.18em; text-decoration-thickness: 1px; }
+a:hover { text-decoration-thickness: 3px; }
+:focus-visible { outline: 3px solid currentColor; outline-offset: 4px; }
+.within { padding-left: var(--edge); padding-right: var(--edge); }
+.unseen { position: absolute; width: 1px; height: 1px; margin: -1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
+.skip { position: absolute; left: 12px; top: -80px; z-index: 5; background: var(--white); color: var(--ink); padding: 12px 18px; }
+.skip:focus { top: 12px; }
+[hidden] { display: none !important; }
+
+/* A slab: the shape of a cut piece of paper, leaning like the stroke. The outline stays outside of it. */
+.slab {
+  position: relative; z-index: 0; display: inline-block; border: 0; background: none; cursor: pointer;
+  color: var(--ink); font: 700 1.125rem/1.25 "Helvetica Neue", Helvetica, Arial, sans-serif; text-decoration: none; padding: 21px 30px 20px;
+}
+.slab::before { content: ""; position: absolute; inset: 0; z-index: -1; background: var(--white); clip-path: polygon(0 9px, 100% 0, 100% calc(100% - 9px), 0 100%); }
+.slab:hover { color: #fff; }
+.slab:hover::before { background: var(--red); }
+
+/* 1. The title lies in the cut. */
+.title { position: relative; height: clamp(300px, 46vw, 66vh); height: clamp(300px, 46vw, 66svh); background: var(--black); }
+.title img { width: 100%; height: 100%; object-fit: cover; object-position: 58% 76%; }
+@media (prefers-reduced-motion: no-preference) {
+  .js .title { background: var(--black) url("assets/before.webp") 58% 76% / cover; }
+  .js .title img { clip-path: polygon(0 61%, 100% 41%, 100% 41%, 0 61%); }
+  .js .title.open img { clip-path: polygon(0 -45%, 100% -65%, 100% 145%, 0 165%); transition: clip-path 0.55s cubic-bezier(0.2, 0.9, 0.25, 1) 0.4s; }
+}
+.first { display: grid; gap: 26px 60px; padding-top: 34px; padding-bottom: 46px; }
+.line { max-width: 17em; }
+.line + p { color: var(--dim); margin-top: 14px; }
+.first .slab { justify-self: start; white-space: nowrap; font-size: 1.35rem; padding: 26px 36px 25px; }
+@media (min-width: 900px) { .first { grid-template-columns: 1fr auto; align-items: center; } }
+@media (max-width: 599px) { .film { padding: 0; } .film .sound { margin-left: 20px; } }
+video { width: 100%; height: auto; aspect-ratio: 16 / 9; background: #000; }
+.sound { background: none; border: 0; color: var(--white); font: inherit; text-decoration: underline; text-underline-offset: 0.18em; padding: 12px 0; margin-top: 6px; cursor: pointer; }
+
+/* 2 and 3. The second cut, wide enough for the download and everything that has to be said. */
+.paper { position: relative; margin-top: 56px; color: var(--ink); }
+.paper::before, .paper::after {
+  content: ""; display: block; height: max(40px, 7.1875vw); image-rendering: pixelated;
+  background: url("assets/paper_top.webp") 0 0 / 100% 100% no-repeat;
+}
+.paper::after { background-image: url("assets/paper_low.webp"); }
+.sheet { background: var(--white); padding-top: 26px; padding-bottom: max(46px, 4vw); margin: -1px 0; }
+.sheet .lead { margin-top: 14px; max-width: 38em; }
+.get { margin-top: 28px; color: var(--white); font-size: clamp(1.7rem, 4vw, 2.6rem); line-height: 1.1; letter-spacing: -0.02em; padding: 38px 48px 36px; }
+.get::before { background: var(--ink); clip-path: polygon(0 16px, 100% 0, 100% calc(100% - 16px), 0 100%); }
+.get span { display: block; font-size: 1.125rem; font-weight: 400; letter-spacing: 0; margin-top: 9px; }
+.systems { list-style: none; display: flex; flex-wrap: wrap; gap: 8px 38px; margin-top: 20px; }
+.systems li { padding-bottom: 14px; }
+.needs { color: var(--ink-dim); margin-top: 6px; max-width: 42em; }
+.systems .yours { background: url("assets/red.webp") 0 100% / 100% 12px no-repeat; image-rendering: pixelated; }
+.phone { display: none; margin-top: 26px; max-width: 34em; border-left: 6px solid var(--red); padding-left: 18px; }
+@media (hover: none) and (pointer: coarse) { .phone { display: block; } }
+.handheld .phone { display: block; } .js:not(.handheld) .phone { display: none; }
+.phone .slab { color: var(--white); margin: 14px 12px 0 0; padding: 17px 22px 16px; }
+.phone .slab::before { background: var(--ink); }
+.slab:hover::before { background: var(--red); }
+.plain { display: grid; gap: 26px 60px; margin-top: 44px; }
+.plain p { margin-top: 6px; max-width: 32em; }
+.plain p + p { margin-top: 12px; }
+.help { margin-top: 34px; border-bottom: 1px solid var(--ink); }
+details { border-top: 1px solid var(--ink); }
+summary { cursor: pointer; font-weight: 700; padding: 15px 0; }
+summary:hover { color: var(--red); }
+details > div { padding: 0 0 22px 20px; max-width: 42em; }
+details ol { padding-left: 1.3em; margin: 8px 0; }
+details li { margin: 5px 0; }
+code { font: 0.94em ui-monospace, Menlo, Consolas, monospace; overflow-wrap: anywhere; }
+@media (min-width: 760px) {
+  .plain { grid-template-columns: 1fr 1fr; }
+}
+
+/* 4. One red stroke, and out comes the colour. The two halves of the pictures have slipped, as after a cut. */
+.stroke { position: relative; z-index: 1; height: 0; }
+.stroke::before {
+  content: ""; position: absolute; left: -4vw; width: 108vw; height: max(34px, 5vw); top: calc(-1 * max(46px, 7.4vw));
+  background: url("assets/cut.webp") 0 0 / 100% 100% no-repeat; image-rendering: pixelated; transform: rotate(2.4deg);
+}
+.pictures { padding-top: 74px; }
+.pictures ul { list-style: none; display: grid; gap: 34px; margin-top: 30px; }
+.pictures a { display: block; }
+.pictures img { width: 100%; height: auto; aspect-ratio: 16 / 9; }
+.pictures figcaption { margin-top: 10px; color: var(--dim); }
+.pictures b, dialog b { color: var(--white); }
+@media (hover: hover) { .pictures a:hover img { outline: 4px solid var(--white); } }
+@media (min-width: 760px) {
+  .pictures ul { grid-template-columns: 1fr 1fr; gap: 44px 26px; padding-bottom: 76px; }
+  .pictures li:nth-child(even) { position: relative; top: 76px; }
+}
+
+/* 5. Controls. */
+.controls { padding-top: 84px; }
+table { border-collapse: collapse; width: 100%; margin-top: 24px; }
+caption { text-align: left; color: var(--dim); padding-bottom: 18px; }
+th, td { text-align: left; vertical-align: top; padding: 11px 14px 11px 0; border-top: 1px solid #4a4a4a; }
+thead th { border-top: 0; color: var(--dim); font-weight: 400; }
+tbody th { font-weight: 700; }
+@media (max-width: 600px) { .get { width: 100%; padding-left: 28px; padding-right: 20px; } .systems { display: grid; } .systems li { justify-self: start; }
+  table { font-size: 1rem; line-height: 1.4; } th, td { padding-right: 10px; } }
+
+footer { padding-top: 96px; padding-bottom: 80px; }
+footer img { width: 260px; height: auto; }
+footer p { margin-top: 26px; color: var(--dim); }
+
+dialog { border: 0; padding: 0; margin: 0; width: 100vw; height: 100vh; height: 100dvh; max-width: none; max-height: none; background: #000; color: var(--dim); }
+dialog::backdrop { background: #000; }
+dialog[open] { display: grid; grid-template-rows: minmax(0, 1fr) auto; }
+dialog img { width: 100%; height: 100%; object-fit: contain; }
+.under { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 4px 28px; padding: 10px 20px max(14px, env(safe-area-inset-bottom)); }
+.under p { flex: 1 1 18em; }
+.under button { background: none; border: 0; color: var(--white); font: 700 1.125rem/1 "Helvetica Neue", Helvetica, Arial, sans-serif; padding: 15px 14px; cursor: pointer; }
+.under button:hover { text-decoration: underline; }
+</style>
+</head>
+<body>
+<a class="skip" href="#download">Skip to the download</a>
+
+<header>
+  <h1 class="unseen">Token</h1>
+  <div class="title" id="title"><img src="assets/title.webp" width="1920" height="1080" fetchpriority="high" alt="TOKEN in black brush letters, with a straw hat on the O. They lie on one white sword stroke that has cut a black and white picture in two: two fighters face each other in the rain."></div>
+</header>
+
+<main>
+  <div class="first within">
+    <div>
+      <p class="line">People stopped bringing the gods oranges, so they got up.</p>
+      <p>A third-person souls-like about forgotten gods in a rainy town.</p>
+    </div>
+    <a class="slab" id="first" href="#download">Download the demo</a>
+  </div>
+
+  <section class="within film" aria-label="Teaser">
+    <video id="teaser" src="assets/teaser.mp4" poster="assets/poster.jpg" width="1280" height="720" controls muted loop playsinline preload="metadata" aria-label="Teaser for Token, half a minute, with music and without a spoken word" aria-describedby="seen"></video>
+    <p class="unseen" id="seen">Two fighters face each other on a roof, in black and white, under a huge eye. One white stroke, and the title. Then colour: gods made of shrines and machines get up, Token fights in a wet neon market, and the one who was cut falls down.</p>
+    <button class="sound" id="sound" type="button" hidden>Watch it from the start, with sound</button>
+  </section>
+
+  <section class="paper" id="download" aria-labelledby="download-title">
+    <div class="sheet within">
+      <h2 id="download-title">They are expecting you.</h2>
+      <p class="lead">Free. Nothing to install: unpack it and start it.</p>
+
+      <div class="phone">
+        <p><strong>Token is a game for a computer.</strong> Send yourself the link and come back later: <b>1v5.dev/token</b></p>
+        <button class="slab" id="share" type="button" hidden>Share the link</button><button class="slab" id="copy" type="button" hidden>Copy the link</button>
+        <p role="status" id="told"></p>
+      </div>
+
+      <!-- The address of the download stands here and nowhere else. -->
+      <p class="slab get" id="get" style="cursor:default">The demo opens here very soon <span>on itch.io</span></p>
+      <ul class="systems" id="systems" aria-label="Made for">
+        <li data-system="windows"><b>Windows</b> 216 MB</li>
+        <li data-system="mac"><b>Mac</b> 248 MB</li>
+        <li data-system="linux"><b>Linux and Steam Deck</b> 209 MB</li>
+      </ul>
+      <p class="needs">Needs Windows 10 (64-bit) or 64-bit Linux, with a graphics card that knows Vulkan, or a Mac: macOS 13 on Apple silicon, macOS 11 on Intel.</p>
+
+      <div class="plain">
+        <div>
+          <h3>In development</h3>
+          <p>This is a demo of December 2026. Things will change, and some will break. It is made for a controller, and plays with keyboard and mouse as well. In English only.</p>
+          <p>So far only the Mac version on Apple silicon has been played. Windows and Linux are fresh out of the oven. If something breaks, say so in the comments on itch.io. It will be read, and gladly.</p>
+        </div>
+        <div>
+          <h3>It keeps to itself</h3>
+          <p>No statistics, no connection. The game sends nothing anywhere, and your saves stay on your computer.</p>
+        </div>
+      </div>
+
+      <div class="help">
+        <details>
+          <summary>If Windows says that it protected your PC</summary>
+          <div>
+            <p>Windows says that about every program from a maker it does not know. It does not know this one.</p>
+            <ol>
+              <li>If the browser holds the download back, open its list of downloads and choose <b>Keep</b>.</li>
+              <li>Right-click the zip and choose <b>Extract All</b>. Start Token from the new folder.</li>
+              <li>In the blue window press <b>More info</b>, then <b>Run anyway</b>.</li>
+            </ol>
+            <p>If there is no such button, Smart App Control is on. It makes no exceptions, not even for gods.</p>
+          </div>
+        </details>
+        <details>
+          <summary>If macOS says that Token was not opened</summary>
+          <div>
+            <p>Apple vouches for makers who are registered with it. This one is not.</p>
+            <ol>
+              <li>Open the zip and move Token to your Applications folder.</li>
+              <li>Open Token. When macOS refuses, press <b>Done</b>.</li>
+              <li>Go to <b>System Settings</b>, <b>Privacy &amp; Security</b>, and scroll down to <b>Security</b>. Beside the line about Token press <b>Open Anyway</b>, and confirm.</li>
+            </ol>
+            <p>On macOS 14 and older it is shorter: hold Control, click Token, choose <b>Open</b>, then <b>Open</b> again. Either way it asks only once.</p>
+          </div>
+        </details>
+        <details>
+          <summary>On Linux and on a Steam Deck</summary>
+          <div>
+            <ol>
+              <li>Unpack it: <code>tar -xf Token-demo-linux.tar.gz</code></li>
+              <li>Start the program in the new folder.</li>
+              <li>On a Steam Deck do both in desktop mode. Then right-click the program and choose <b>Add to Steam</b>. After that it is in your library, under Non-Steam.</li>
+            </ol>
+          </div>
+        </details>
+      </div>
+    </div>
+  </section>
+  <div class="stroke" aria-hidden="true"></div>
+
+  <section class="pictures within" aria-labelledby="pictures-title">
+    <h2 id="pictures-title">What is waiting</h2>
+    <ul id="pictures">
+      <li><figure><a href="assets/cabinet.webp"><img src="assets/cabinet_small.webp" width="960" height="540" loading="lazy" alt="Token, small, in a blue robe and a straw hat, meets the spear of a walking shrine twice as tall. White sparks. Health, cards and Resonance are shown on the screen."></a>
+        <figcaption><b>The Shrine Cabinet.</b> It walks between the server racks and answers no one.</figcaption></figure></li>
+      <li><figure><a href="assets/standoff.webp"><img src="assets/standoff.webp" width="1920" height="1080" loading="lazy" alt="Black and white, rain. A tall fighter with a great blade on the left, Token with a hand on the hilt on the right. Above them a huge eye on a screen looks on."></a>
+        <figcaption><b>The stand-off.</b> Wait for the blow, not for the feint.</figcaption></figure></li>
+      <li><figure><a href="assets/switchboard.webp"><img src="assets/switchboard_small.webp" width="960" height="540" loading="lazy" alt="A god made of a telephone exchange, golden, with many hands and a skirt of cables, in a hall full of small lights. Its name stands beside it in red brush strokes."></a>
+        <figcaption><b>The Switchboard.</b> It has heard every call in the district. It misses them.</figcaption></figure></li>
+      <li><figure><a href="assets/umbrella.webp"><img src="assets/umbrella_small.webp" width="960" height="540" loading="lazy" alt="Seen over Token's shoulder: one wide white cut goes through an opponent with a red umbrella, in a market at night with neon signs."></a>
+        <figcaption><b>An Umbrella</b> guards its front. It has other sides.</figcaption></figure></li>
+      <li><figure><a href="assets/stray.webp"><img src="assets/stray_small.webp" width="960" height="540" loading="lazy" alt="A stone lion with red eyes lands where Token stood a moment ago. Only a grey shape is left there. Token is behind it already, and the street is a blur."></a>
+        <figcaption><b>A Stray.</b> The little lions come to the back door when it rains.</figcaption></figure></li>
+      <li><figure><a href="assets/room.webp"><img src="assets/room_small.webp" width="960" height="540" loading="lazy" alt="Token stands with a drawn sword at the edge of a ring of fire. At the far end, below a red neon sign, a god is waiting. The display says room 8 of 8."></a>
+        <figcaption><b>Room 8 of 8.</b> Somebody is in.</figcaption></figure></li>
+    </ul>
+  </section>
+
+  <section class="controls within" aria-labelledby="controls-title">
+    <h2 id="controls-title">Controls</h2>
+    <table>
+      <caption>Every one of them but the menu and the sticks can be changed in the game.</caption>
+      <thead><tr><th scope="col">Action</th><th scope="col">Controller</th><th scope="col">Keyboard and mouse</th></tr></thead>
+      <tbody>
+        <tr><th scope="row">Move, look</th><td>Left stick, right stick</td><td>W A S D, mouse</td></tr>
+        <tr><th scope="row">Light attack, counter</th><td>R1</td><td>Left mouse or J</td></tr>
+        <tr><th scope="row">Heavy attack</th><td>R2</td><td>E or K</td></tr>
+        <tr><th scope="row">Guard: block, deflect</th><td>L1</td><td>Right mouse or L</td></tr>
+        <tr><th scope="row">Dodge</th><td>B or A</td><td>Space</td></tr>
+        <tr><th scope="row">Shoot or skill</th><td>X (hold for a heavy bolt)</td><td>C or O</td></tr>
+        <tr><th scope="row">Finisher, use</th><td>Y</td><td>F or I</td></tr>
+        <tr><th scope="row">Redirect</th><td>L2 and a direction</td><td>Q and a direction</td></tr>
+        <tr><th scope="row">Heal</th><td>D-pad down</td><td>R</td></tr>
+        <tr><th scope="row">Stand-off</th><td>D-pad up</td><td>G</td></tr>
+        <tr><th scope="row">Lock on, next enemy</th><td>R3 (hold: off)</td><td>Tab or middle mouse</td></tr>
+        <tr><th scope="row">Menu</th><td>Menu</td><td>Escape</td></tr>
+      </tbody>
+    </table>
+  </section>
+</main>
+
+<footer class="within">
+  <img src="assets/token.webp" width="647" height="265" loading="lazy" alt="Token, in small white brush letters above one red stroke.">
+  <p>In development. December 2026. <a href="#download">Download the demo</a></p>
+</footer>
+
+<dialog id="large" aria-label="Picture, large">
+  <img id="large-picture" alt="">
+  <div class="under">
+    <p id="large-text"></p>
+    <div><button type="button" id="previous">Previous</button><button type="button" id="next">Next</button><button type="button" id="close">Close</button></div>
+  </div>
+</dialog>
+
+<script>
+(function () {
+  'use strict';
+  var get = function (id) { return document.getElementById(id); };
+  var still = matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+  // The title opens once its picture is here, or after two seconds in any case.
+  var title = get('title'), open = function () { requestAnimationFrame(function () { title.classList.add('open'); }); };
+  setTimeout(open, 2000);
+  title.firstElementChild.decode().then(open, open);
+
+  // The teaser: silent and by itself only for visitors who allow motion and do not save data.
+  var film = get('teaser'), sound = get('sound'), ours = false, stopped = false;
+  film.addEventListener('pause', function () { if (!ours) stopped = true; ours = false; });
+  film.addEventListener('play', function () { stopped = false; });
+  if (!still && !(navigator.connection && navigator.connection.saveData) && 'IntersectionObserver' in window) {
+    new IntersectionObserver(function (seen) {
+      var there = seen[seen.length - 1].isIntersecting;
+      if (there && film.paused && !stopped) film.play().catch(function () {});
+      else if (!there && !film.paused && film.muted) { ours = true; film.pause(); }
+    }, { threshold: 0.35 }).observe(film);
+  }
+  sound.hidden = false;
+  sound.addEventListener('click', function () { film.muted = false; film.volume = film.volume || 1; film.currentTime = 0; film.play().catch(function () {}); });
+
+  // The visitor's own system comes first. A phone or a tablet has none of the three.
+  var about = navigator.userAgent, touch = navigator.maxTouchPoints > 1;
+  var handheld = /Android|iPhone|iPad|iPod|Mobile/i.test(about) || (/Macintosh/.test(about) && touch);
+  var system = handheld ? '' : /Windows/.test(about) ? 'windows' : /Macintosh|Mac OS X/.test(about) ? 'mac' : /Linux|X11/.test(about) && !/CrOS/.test(about) ? 'linux' : '';
+  if (handheld) document.documentElement.classList.add('handheld');
+  if (system) {
+    var own = document.querySelector('[data-system="' + system + '"]'), mark = document.createElement('span');
+    mark.className = 'unseen'; mark.textContent = ' (this computer)';
+    own.className = 'yours'; own.append(mark); own.parentNode.prepend(own);
+  }
+  // At a computer the first button goes straight there. On a phone it leads to the part with the link to send.
+  if (!handheld) get('first').href = get('get').href;
+  var link = 'https://1v5.dev/token/', told = get('told');
+  if (navigator.share) {
+    get('share').hidden = false;
+    get('share').addEventListener('click', function () { navigator.share({ title: 'Token', url: link }).catch(function () {}); });
+  }
+  if (navigator.clipboard) {
+    get('copy').hidden = false;
+    get('copy').addEventListener('click', function () {
+      navigator.clipboard.writeText(link).then(function () { told.textContent = 'Copied.'; }, function () { told.textContent = 'That did not work. The link is ' + link; });
+    });
+  }
+
+  // Pictures, large. Without this the links simply open them.
+  var large = get('large'), all = Array.prototype.slice.call(get('pictures').querySelectorAll('a')), now = 0;
+  if (!large.showModal) return;
+  function show(n) {
+    now = (n + all.length) % all.length;
+    var small = all[now].querySelector('img');
+    get('large-picture').src = all[now].href; get('large-picture').alt = small.alt;
+    get('large-text').innerHTML = all[now].parentNode.querySelector('figcaption').innerHTML;
+  }
+  all.forEach(function (a, n) {
+    a.addEventListener('click', function (e) {
+      if (e.ctrlKey || e.metaKey || e.shiftKey) return;
+      e.preventDefault(); show(n); large.showModal();
+    });
+  });
+  get('previous').addEventListener('click', function () { show(now - 1); });
+  get('next').addEventListener('click', function () { show(now + 1); });
+  get('close').addEventListener('click', function () { large.close(); });
+  get('large-picture').addEventListener('click', function () { large.close(); });
+  large.addEventListener('keydown', function (e) {
+    if (e.key === 'ArrowLeft') show(now - 1); else if (e.key === 'ArrowRight') show(now + 1);
+  });
+  large.addEventListener('close', function () { all[now].focus(); });
+})();
+</script>
+</body>
+</html>
