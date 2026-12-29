@@ -1,0 +1,121 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Closing Time Rough for Windows</title>
+<meta name="robots" content="noindex, nofollow">
+<meta name="color-scheme" content="dark">
+<style>
+html { min-height: 100%; background: #22282b; }
+body { margin: 0; padding: 12vh max(24px, 9vw) 48px; box-sizing: border-box; color: #ece4d2; font: 400 1.125rem/1.55 "Segoe UI", system-ui, -apple-system, Arial, sans-serif; }
+main { max-width: 34rem; display: grid; gap: 20px; }
+h1 { margin: 0; font-size: 2.2rem; line-height: 1.15; font-weight: 650; }
+p, ol { margin: 0; }
+ol { padding-left: 1.3em; display: grid; gap: 8px; }
+button { justify-self: start; padding: 14px 26px; border: 0; border-radius: 6px; background: #e08a2e; color: #1b1f21; font: 650 1.125rem/1.2 inherit; font-family: inherit; cursor: pointer; }
+button:hover { background: #f09b3f; }
+button:disabled { background: #59615f; color: #c9c4b6; cursor: default; }
+button:focus-visible { outline: 3px solid #ece4d2; outline-offset: 4px; }
+progress { width: 100%; height: 14px; accent-color: #e08a2e; }
+#state { min-height: 1.6em; }
+</style>
+</head>
+<body>
+<main>
+<h1>Closing Time Rough</h1>
+<p>For Windows, 64-bit. 131 MB to download, nothing to install.</p>
+<button id="go">Download</button>
+<progress id="bar" max="1" value="0" hidden></progress>
+<p id="state" role="status"></p>
+<ol>
+<li>Open the zip file and double-click "Closing Time Rough".</li>
+<li>If Windows says it protected your PC, press "More info", then "Run anyway". The file has no paid signature.</li>
+</ol>
+</main>
+<script>
+var PARTS = 66, SIZE = 131405828, SUM = "1f1727cae16f4641f74cabf60281dad9c914c8a1de091ab7307efa770546e4b7";
+var go = document.getElementById("go"), bar = document.getElementById("bar"), state = document.getElementById("state");
+var done = new Array(PARTS), part_now = new Array(PARTS).fill(0), file = null;
+
+function show() {
+  var sum = part_now.reduce(function (a, b) { return a + b; }, 0);
+  bar.value = sum / SIZE;
+  state.textContent = Math.round(sum / 1e6) + " of " + Math.round(SIZE / 1e6) + " MB";
+}
+
+function wait(ms) { return new Promise(function (r) { setTimeout(r, ms); }); }
+
+// One part. A line that breaks off is tried again up to eight times; finished parts are kept.
+async function get(i) {
+  for (var turn = 0; ; turn++) {
+    try {
+      var answer = await fetch("part_" + String(i).padStart(2, "0") + ".bin");
+      if (!answer.ok) throw new Error("answer " + answer.status);
+      var reader = answer.body.getReader(), pieces = [];
+      part_now[i] = 0;
+      for (;;) {
+        // A line that hangs for 30 seconds counts as broken.
+        var step = await Promise.race([reader.read(), wait(30000).then(function () { throw new Error("no data for 30 seconds"); })]);
+        if (step.done) break;
+        pieces.push(step.value);
+        part_now[i] += step.value.length;
+        show();
+      }
+      done[i] = new Blob(pieces);
+      return;
+    } catch (e) {
+      part_now[i] = 0;
+      show();
+      if (turn === 7) throw e;
+      await wait(1000 * (turn + 1));
+    }
+  }
+}
+
+async function load() {
+  var next = 0;
+  async function hand() {
+    while (next < PARTS) {
+      var i = next++;
+      if (!done[i]) await get(i);
+    }
+  }
+  await Promise.all([hand(), hand(), hand(), hand(), hand(), hand()]);
+  state.textContent = "Checking the file";
+  var whole = new Blob(done, { type: "application/zip" });
+  var sum = Array.from(new Uint8Array(await crypto.subtle.digest("SHA-256", await whole.arrayBuffer())))
+    .map(function (b) { return b.toString(16).padStart(2, "0"); }).join("");
+  if (sum !== SUM) { done = new Array(PARTS); throw new Error("the file is damaged"); }
+  return whole;
+}
+
+function save() {
+  var link = document.createElement("a");
+  link.href = URL.createObjectURL(file);
+  link.download = "Closing Time Rough.zip";
+  document.body.append(link);
+  link.click();
+  link.remove();
+  state.textContent = "Saved as \"Closing Time Rough.zip\" in your downloads. If the browser asks, choose Keep.";
+  go.disabled = false;
+  go.textContent = "Save again";
+}
+
+go.onclick = async function () {
+  if (file) return save();
+  go.disabled = true;
+  bar.hidden = false;
+  show();
+  try {
+    file = await load();
+    save();
+  } catch (e) {
+    state.textContent = "The download stopped (" + e.message + "). Press the button to go on; what is already here is kept.";
+    go.disabled = false;
+    go.textContent = "Go on";
+  }
+};
+</script>
+</body>
+</html>
